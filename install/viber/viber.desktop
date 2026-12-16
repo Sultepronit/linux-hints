@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Viber
+Comment=Viber Messenger
+Exec=__HOME__/Apps/viber.AppImage %u
+Icon=viber
+Terminal=false
+Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/viber;

@@ -9,19 +9,23 @@ sudo systemctl restart nix-daemon
 
 (nix-channel --remove ...)
 
-nix registry add st github:NixOS/nixpkgs/nixos-26.05
 nix registry list
+nix registry add nixpkgs-unstable github:NixOS/nixpkgs/nixpkgs-unstable
+nix registry add nixpkgs github:NixOS/nixpkgs/nixos-26.05
+nix registry add nixpkgs https://channels.nixos.org/nixpkgs-26.11/nixexprs.tar.zst
+nix flake metadata nixpkgs
+
 
 ROUTINE
 nix profile list
-nix profile add st#
+nix profile add nixpkgs#
 nix profile remove
 nix profile upgrade --all
 nix profile history
 nix profile diff-closures
 nix profile rollback
 nix profile rollback --to 1
-nix shell st# (nix-shell -p)!!!
+nix shell nixpkgs# (nix-shell -p)!!!
 
 nix-store --gc
 nix-store --optimise

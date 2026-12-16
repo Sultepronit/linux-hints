@@ -7,6 +7,9 @@ ETAG="$APP.etag"
 TMP="$APP.tmp"
 TMP_ETAG="$ETAG.tmp"
 
+stamp="$(date +%F)"
+dated_name="viber-${stamp}.AppImage"
+
 # Завантаження з перевіркою ETag
 HTTP_CODE=$(curl \
     --location \
@@ -24,6 +27,10 @@ case "$HTTP_CODE" in
         chmod +x "$TMP"
         mv "$TMP" "$APP"
         mv "$TMP_ETAG" "$ETAG"
+        mkdir -p "archive"
+        cp "$APP" "archive/$dated_name"
+        mkdir -p "$HOME/Apps"
+        mv "$APP" "$HOME/Apps/"
         echo "AppImage оновлено."
         ;;
     304)
